@@ -36,7 +36,9 @@ const config: runtime.GetPrismaClientConfig = {
         "native": true
       }
     ],
-    "previewFeatures": [],
+    "previewFeatures": [
+      "driverAdapters"
+    ],
     "sourceFilePath": "C:\\Users\\USER\\Desktop\\Dietitain-Portfolio\\dietitian-landing\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
@@ -47,6 +49,7 @@ const config: runtime.GetPrismaClientConfig = {
     "db"
   ],
   "activeProvider": "postgresql",
+  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
@@ -55,8 +58,8 @@ const config: runtime.GetPrismaClientConfig = {
       }
     }
   },
-  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider  = \"postgresql\"\n  url       = env(\"DATABASE_URL\")\n  directUrl = env(\"DIRECT_URL\")\n}\n\nenum InquiryStatus {\n  NEW\n  CONTACTED\n  CONVERTED\n}\n\nmodel ClientInquiry {\n  id            String        @id @default(cuid())\n  fullName      String\n  email         String\n  phone         String\n  age           Int?\n  healthGoal    String\n  medicalClaims String?\n  message       String?\n  status        InquiryStatus @default(NEW)\n  createdAt     DateTime      @default(now())\n  updatedAt     DateTime      @updatedAt\n\n  @@index([email])\n  @@index([createdAt])\n}\n",
-  "inlineSchemaHash": "ff14adda9b5092618ca20cf094e4ca76bbad899823cb3bd2a7b60e1c2f0d4b74",
+  "inlineSchema": "generator client {\n  provider        = \"prisma-client\"\n  output          = \"../generated/prisma\"\n  previewFeatures = [\"driverAdapters\"]\n}\n\ndatasource db {\n  provider  = \"postgresql\"\n  url       = env(\"DATABASE_URL\")\n  directUrl = env(\"DIRECT_URL\")\n}\n\nenum InquiryStatus {\n  NEW\n  CONTACTED\n  CONVERTED\n}\n\nmodel ClientInquiry {\n  id            String        @id @default(cuid())\n  fullName      String\n  email         String\n  phone         String\n  age           Int?\n  healthGoal    String\n  medicalClaims String?\n  message       String?\n  status        InquiryStatus @default(NEW)\n  createdAt     DateTime      @default(now())\n  updatedAt     DateTime      @updatedAt\n\n  @@index([email])\n  @@index([createdAt])\n}\n",
+  "inlineSchemaHash": "24cfee7b8c69abec7377e4e9dbddbad00ff2b839d62e45bece1ff33fe93be65f",
   "copyEngine": true,
   "runtimeDataModel": {
     "models": {},
