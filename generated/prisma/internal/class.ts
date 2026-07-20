@@ -34,12 +34,13 @@ const config: runtime.GetPrismaClientConfig = {
         "fromEnvVar": null,
         "value": "windows",
         "native": true
+      },
+      {
+        "fromEnvVar": null,
+        "value": "rhel-openssl-3.0.x"
       }
     ],
-    "previewFeatures": [
-      "driverAdapters",
-      "queryCompiler"
-    ],
+    "previewFeatures": [],
     "sourceFilePath": "C:\\Users\\USER\\Desktop\\Dietitain-Portfolio\\dietitian-landing\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
@@ -59,8 +60,8 @@ const config: runtime.GetPrismaClientConfig = {
       }
     }
   },
-  "inlineSchema": "generator client {\n  provider        = \"prisma-client\"\n  output          = \"../generated/prisma\"\n  previewFeatures = [\"queryCompiler\", \"driverAdapters\"]\n}\n\ndatasource db {\n  provider  = \"postgresql\"\n  url       = env(\"DATABASE_URL\")\n  directUrl = env(\"DIRECT_URL\")\n}\n\nenum InquiryStatus {\n  NEW\n  CONTACTED\n  CONVERTED\n}\n\nmodel ClientInquiry {\n  id            String        @id @default(cuid())\n  fullName      String\n  email         String\n  phone         String\n  age           Int?\n  healthGoal    String\n  medicalClaims String?\n  message       String?\n  status        InquiryStatus @default(NEW)\n  createdAt     DateTime      @default(now())\n  updatedAt     DateTime      @updatedAt\n\n  @@index([email])\n  @@index([createdAt])\n}\n",
-  "inlineSchemaHash": "3747b9eb4050eff3e10cb9da53c851a0d28b7a4cc542928ac6cc53ae2e1ed667",
+  "inlineSchema": "generator client {\n  provider      = \"prisma-client\"\n  output        = \"../generated/prisma\"\n  binaryTargets = [\"native\", \"rhel-openssl-3.0.x\"]\n}\n\ndatasource db {\n  provider  = \"postgresql\"\n  url       = env(\"DATABASE_URL\")\n  directUrl = env(\"DIRECT_URL\")\n}\n\nenum InquiryStatus {\n  NEW\n  CONTACTED\n  CONVERTED\n}\n\nmodel ClientInquiry {\n  id            String        @id @default(cuid())\n  fullName      String\n  email         String\n  phone         String\n  age           Int?\n  healthGoal    String\n  medicalClaims String?\n  message       String?\n  status        InquiryStatus @default(NEW)\n  createdAt     DateTime      @default(now())\n  updatedAt     DateTime      @updatedAt\n\n  @@index([email])\n  @@index([createdAt])\n}\n",
+  "inlineSchemaHash": "3d94100c40d4bcb90675268dbf3dafebf2b6e579cbb4a38e868b82114542b9bf",
   "copyEngine": true,
   "runtimeDataModel": {
     "models": {},
